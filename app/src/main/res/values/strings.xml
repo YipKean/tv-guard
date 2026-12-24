@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Guard</string>
+
+    <string name="main_scan_now">Scan now</string>
+    <string name="main_test_scan">Test with fake threat</string>
+    <string name="main_settings_pages">Find debugging switch</string>
+    <string name="main_last_error">Show last error</string>
+
+    <string name="main_not_scanned_heading">Not scanned yet</string>
+    <string name="main_not_scanned_message">Press Scan now to compare the apps on this box with known TV box malware. Nothing about this box is sent anywhere.</string>
+    <string name="main_running_heading">Scanning…</string>
+    <string name="main_running_message">Reading the list of installed apps.</string>
+
+    <string name="main_no_known_threats_heading">No known threats found</string>
+    <string name="main_no_known_threats_message">None of the installed app names match known malware. This is not proof that the box is safe: malware hidden in the firmware or using a new name does not show up here.</string>
+    <string name="main_suspicious_heading">Known malware name found</string>
+    <string name="main_suspicious_message">Disconnect this box from your network, then read the report named below. A factory reset may not remove malware that is part of the firmware.</string>
+    <string name="main_needs_review_heading">An app needs review</string>
+    <string name="main_needs_review_message">The name matches one used by malware, but an ordinary app can have the same name. This alone does not prove an infection.</string>
+    <string name="main_incomplete_heading">No matches, but the scan is incomplete</string>
+    <string name="main_incomplete_message">Android hid some installed apps from TV Guard, so they were not checked.</string>
+    <string name="main_database_unusable_heading">Scan unavailable</string>
+    <string name="main_database_unusable_message">The list of known malware could not be read, so nothing was checked. Open Show last error and take a photo of it.</string>
+    <string name="main_inventory_unreadable_heading">Scan unavailable</string>
+    <string name="main_inventory_unreadable_message">Android did not return a usable list of installed apps, so nothing was checked. If Show last error appears, open it and take a photo of it.</string>
+    <string name="main_test_passed_heading">Test passed: fake threat found</string>
+    <string name="main_test_passed_message">TV Guard can report a match on this box. Press Scan now for the real result.</string>
+    <string name="main_test_failed_heading">Test failed: fake threat not found</string>
+    <string name="main_test_failed_message">TV Guard did not report a match it should have found. Do not rely on its results on this box.</string>
+
+    <plurals name="main_scan_facts">
+        <item quantity="one">%1$d app checked in %2$.1f seconds. Malware list version %3$d.</item>
+        <item quantity="other">%1$d apps checked in %2$.1f seconds. Malware list version %3$d.</item>
+    </plurals>
+
+    <string name="main_finding_high">Known malware name: %1$s</string>
+    <string name="main_finding_review">Needs review: %1$s</string>
+    <string name="main_finding_system_app">Part of the box\'s firmware, version %1$s</string>
+    <string name="main_finding_user_app">Installed later, version %1$s</string>
+    <string name="main_finding_unknown_version">unknown</string>
+    <string name="main_finding_source">Report: %1$s\n%2$s</string>
+
+    <string name="main_list_title">Malware list</string>
+    <plurals name="main_list_version">
+        <item quantity="one">Version %1$d, with %2$d app name</item>
+        <item quantity="other">Version %1$d, with %2$d app names</item>
+    </plurals>
+    <string name="main_list_unreadable">The malware list could not be read.</string>
+    <string name="main_list_checking">Checking for a newer version…</string>
+    <string name="main_list_current">This is the newest version.</string>
+    <string name="main_list_updated">A newer version was just downloaded. Press Scan now to use it.</string>
+    <string name="main_list_unreachable">Could not check for a newer version. Scans still work with this one.</string>
+    <string name="main_list_rejected">The downloaded version could not be used, so TV Guard kept this one. Open Show last error and take a photo of it.</string>
+    <string name="main_list_last_checked">Last successful check: %1$s</string>
+    <string name="main_list_never_checked">Last successful check: never</string>
+
+    <string name="main_details_title">This box</string>
+    <string name="main_details_model">Model: %1$s %2$s</string>
+    <string name="main_details_android">Android: %1$s (API level %2$d)</string>
+    <string name="main_details_security_patch">Security patch: %1$s</string>
+    <string name="main_details_build">Build: %1$s, type %2$s</string>
+    <string name="main_details_cpu">Chip board: %1$s, CPU types %2$s</string>
+    <string name="main_details_adb_on">Debugging (adb): on</string>
+    <string name="main_details_adb_off">Debugging (adb): off</string>
+
+    <string name="main_settings_pages_title">Settings pages on this box</string>
+    <string name="main_settings_pages_developer">Developer options\n%1$s</string>
+    <string name="main_settings_pages_general">Settings\n%1$s</string>
+    <string name="main_settings_pages_none">Android reports no settings pages that TV Guard may open.</string>
+
+    <string name="last_error_title">Last error</string>
+    <string name="last_error_message">Take a photo of this text if you need help. It stays on this box.</string>
+    <string name="last_error_clear">Clear and go back</string>
+</resources>

@@ -1,0 +1,4 @@
+# The signature covers the exact bytes, so git must not change line endings here.
+threat-db/threat-db.signed -text
+app/src/main/assets/threat-db.json text eol=lf
+*.sh text eol=lf

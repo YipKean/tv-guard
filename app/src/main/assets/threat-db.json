@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "databaseVersion": 1,
+  "generatedAt": "2026-12-25T00:00:00Z",
+  "sources": [
+    {
+      "id": "google-xcpe",
+      "name": "Google Threat Intelligence: XCPE",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/shutting-the-door-on-the-xcpe-botnet",
+      "revision": "2026-11-03",
+      "lastSuccessfulCheckAt": "2026-12-25T00:00:00Z"
+    },
+    {
+      "id": "mycert-xcpe",
+      "name": "MyCERT advisory MA-1507.112026",
+      "url": "https://mycert.org.my/portal/advisory?id=MA-1507.112026",
+      "revision": "2026-11-12",
+      "lastSuccessfulCheckAt": "2026-12-25T00:00:00Z"
+    },
+    {
+      "id": "xlab-vo1d",
+      "name": "XLab: Long Live The Vo1d Botnet",
+      "url": "https://blog.xlab.qianxin.com/long-live-the-vo1d_botnet/",
+      "revision": "2025-02-27",
+      "lastSuccessfulCheckAt": "2026-12-25T00:00:00Z"
+    },
+    {
+      "id": "desktopecho-t95",
+      "name": "DesktopECHO: T95 malware analysis",
+      "url": "https://github.com/DesktopECHO/T95-H616-Malware",
+      "revision": "2026-08-26",
+      "lastSuccessfulCheckAt": "2026-12-25T00:00:00Z"
+    }
+  ],
+  "entries": [
+    {
+      "id": "xcpe-package-x.cpe",
+      "type": "package_name",
+      "value": "x.cpe",
+      "families": ["XCPE"],
+      "confidence": "high",
+      "sourceIds": ["google-xcpe", "mycert-xcpe"]
+    },
+    {
+      "id": "xcpe-package-com.oemservice",
+      "type": "package_name",
+      "value": "com.oemservice",
+      "families": ["XCPE"],
+      "confidence": "high",
+      "sourceIds": ["google-xcpe", "mycert-xcpe"]
+    },
+    {
+      "id": "xcpe-package-com.abc.nexus",
+      "type": "package_name",
+      "value": "com.abc.nexus",
+      "families": ["XCPE"],
+      "confidence": "high",
+      "sourceIds": ["google-xcpe", "mycert-xcpe"]
+    },
+    {
+      "id": "xcpe-package-com.vs.grass",
+      "type": "package_name",
+      "value": "com.vs.grass",
+      "families": ["XCPE"],
+      "confidence": "high",
+      "sourceIds": ["google-xcpe", "mycert-xcpe"]
+    },
+    {
+      "id": "xcpe-package-com.android.system.ntp",
+      "type": "package_name",
+      "value": "com.android.system.ntp",
+      "families": ["XCPE"],
+      "confidence": "high",
+      "sourceIds": ["google-xcpe", "mycert-xcpe"]
+    },
+    {
+      "id": "xcpe-package-com.android.sso.auth.handler",
+      "type": "package_name",
+      "value": "com.android.sso.auth.handler",
+      "families": ["XCPE"],
+      "confidence": "high",
+      "sourceIds": ["google-xcpe", "mycert-xcpe"]
+    },
+    {
+      "id": "xcpe-package-com.ota.service",
+      "type": "package_name",
+      "value": "com.ota.service",
+      "families": ["XCPE"],
+      "confidence": "review",
+      "note": "XCPE used this name, but it is generic. A box maker's own update app could have the same name.",
+      "sourceIds": ["google-xcpe", "mycert-xcpe"]
+    },
+    {
+      "id": "xcpe-package-com.newtv.cboxtv",
+      "type": "package_name",
+      "value": "com.newtv.cboxtv",
+      "families": ["XCPE"],
+      "confidence": "review",
+      "note": "This is also the name of a normal video app. XCPE operators spread a version with a backdoor.",
+      "sourceIds": ["google-xcpe", "mycert-xcpe"]
+    },
+    {
+      "id": "vo1d-package-com.google.android.gms.stable",
+      "type": "package_name",
+      "value": "com.google.android.gms.stable",
+      "families": ["Vo1d"],
+      "confidence": "high",
+      "sourceIds": ["xlab-vo1d"]
+    },
+    {
+      "id": "vo1d-package-com.goog1e.apps",
+      "type": "package_name",
+      "value": "com.goog1e.apps",
+      "families": ["Vo1d"],
+      "confidence": "high",
+      "sourceIds": ["xlab-vo1d"]
+    },
+    {
+      "id": "vo1d-package-com.google.android.services",
+      "type": "package_name",
+      "value": "com.google.android.services",
+      "families": ["Vo1d"],
+      "confidence": "review",
+      "note": "The report only names it as an older Vo1d app that newer versions remove.",
+      "sourceIds": ["xlab-vo1d"]
+    },
+    {
+      "id": "t95-package-com.adups.fota",
+      "type": "package_name",
+      "value": "com.adups.fota",
+      "families": ["Adups"],
+      "confidence": "review",
+      "note": "An update app once caught sending private data. It is also preinstalled on some ordinary phones.",
+      "sourceIds": ["desktopecho-t95"]
+    },
+    {
+      "id": "t95-package-com.ftest",
+      "type": "package_name",
+      "value": "com.ftest",
+      "families": ["T95 firmware"],
+      "confidence": "review",
+      "note": "The report removes it from infected boxes but does not explain what it does.",
+      "sourceIds": ["desktopecho-t95"]
+    },
+    {
+      "id": "t95-package-com.www.intallapp",
+      "type": "package_name",
+      "value": "com.www.intallapp",
+      "families": ["T95 firmware"],
+      "confidence": "review",
+      "note": "The report removes it from infected boxes but does not explain what it does.",
+      "sourceIds": ["desktopecho-t95"]
+    }
+  ]
+}

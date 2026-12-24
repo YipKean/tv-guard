@@ -1,0 +1,27 @@
+# Build output
+.gradle/
+.kotlin/
+.cxx/
+build/
+captures/
+__pycache__/
+*.py[cod]
+
+# Machine-specific
+local.properties
+.idea/
+*.iml
+.venv/
+.DS_Store
+
+# Secrets and binaries (H4). Force-add a public verification key if it is a .pem.
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+.env
+.env.*
+*.apk
+*.aab
