@@ -25,6 +25,8 @@ class BundledThreatDatabaseTest {
             "com.adups.fota" to Confidence.REVIEW,
             "com.ftest" to Confidence.REVIEW,
             "com.www.intallapp" to Confidence.REVIEW,
+            "com.android.systemsafe" to Confidence.HIGH,
+            "com.shzhtxcz.txbox" to Confidence.REVIEW,
         )
 
         assertEquals(expected, indicators.mapValues { it.value.confidence })

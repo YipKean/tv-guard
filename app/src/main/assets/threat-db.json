@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "databaseVersion": 1,
+  "databaseVersion": 2,
   "generatedAt": "2026-12-25T00:00:00Z",
   "sources": [
     {
@@ -29,6 +29,13 @@
       "name": "DesktopECHO: T95 malware analysis",
       "url": "https://github.com/DesktopECHO/T95-H616-Malware",
       "revision": "2026-08-26",
+      "lastSuccessfulCheckAt": "2026-12-25T00:00:00Z"
+    },
+    {
+      "id": "human-badbox-3",
+      "name": "HUMAN Security: BADBOX 3.0",
+      "url": "https://www.humansecurity.com/learn/blog/satori-threat-intelligence-disruption-badbox-3-0-hides-the-largest-ad-fraud-operation-ever-disclosed-inside-infected-tv-boxes/",
+      "revision": "2026-11-18",
       "lastSuccessfulCheckAt": "2026-12-25T00:00:00Z"
     }
   ],
@@ -150,6 +157,24 @@
       "confidence": "review",
       "note": "The report removes it from infected boxes but does not explain what it does.",
       "sourceIds": ["desktopecho-t95"]
+    },
+    {
+      "id": "badbox-package-com.android.systemsafe",
+      "type": "package_name",
+      "value": "com.android.systemsafe",
+      "families": ["BADBOX 3.0"],
+      "confidence": "high",
+      "note": "A system app that plays video ads where the owner cannot see them.",
+      "sourceIds": ["human-badbox-3"]
+    },
+    {
+      "id": "badbox-package-com.shzhtxcz.txbox",
+      "type": "package_name",
+      "value": "com.shzhtxcz.txbox",
+      "families": ["BADBOX 3.0"],
+      "confidence": "review",
+      "note": "The home screen that TXCZ installs on its own boxes. BADBOX 3.0 code was made to run on those boxes, but the report does not call this app itself malicious.",
+      "sourceIds": ["human-badbox-3"]
     }
   ]
 }

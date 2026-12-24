@@ -23,6 +23,7 @@ import app.tvguard.TestApp
 import app.tvguard.coordinator.ScanState
 import app.tvguard.coordinator.UpdateStatus
 import app.tvguard.threatdb.TestList
+import app.tvguard.threatdb.ThreatDatabaseParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -45,6 +46,8 @@ import java.io.File
 class MainActivityTest {
     private val app = RuntimeEnvironment.getApplication() as TestApp
     private lateinit var activity: MainActivity
+    private val bundledListText = ThreatDatabaseParser.parse(File("src/main/assets/threat-db.json").readText())
+        .let { "Version ${it.version}, with ${it.indicatorsByPackageName.size} app names" }
 
     @Before
     fun openScreen() {
@@ -201,7 +204,7 @@ class MainActivityTest {
         checkList()
 
         val lines = text(R.id.list_status).lines()
-        assertEquals("Version 1, with 14 app names", lines[0])
+        assertEquals(bundledListText, lines[0])
         assertEquals("Could not check for a newer version. Scans still work with this one.", lines[1])
         assertEquals("Last successful check: never", lines[2])
         assertEquals(View.GONE, view(R.id.last_error).visibility)
@@ -213,21 +216,21 @@ class MainActivityTest {
         press(R.id.scan_now)
         assertEquals("No known threats found", text(R.id.status_heading))
 
-        checkList { TestList.signed(TestList.json(version = 2, "com.example.new")) }
-        assertEquals("Version 2, with 1 app name", text(R.id.list_status).lines()[0])
+        checkList { TestList.signed(TestList.json(version = 1000, "com.example.new")) }
+        assertEquals("Version 1000, with 1 app name", text(R.id.list_status).lines()[0])
         assertTrue("Press Scan now" in text(R.id.list_status))
         savePicture("list-updated")
 
         press(R.id.scan_now)
         assertEquals("Known malware name found", text(R.id.status_heading))
-        assertTrue("Malware list version 2" in text(R.id.scan_facts))
+        assertTrue("Malware list version 1000" in text(R.id.scan_facts))
     }
 
     @Test
     fun `a forged list is refused and can be read on the box`() {
-        checkList { TestList.signed(TestList.json(version = 9), TestList.newKeys()) }
+        checkList { TestList.signed(TestList.json(version = 1000), TestList.newKeys()) }
 
-        assertEquals("Version 1, with 14 app names", text(R.id.list_status).lines()[0])
+        assertEquals(bundledListText, text(R.id.list_status).lines()[0])
         assertTrue("kept this one" in text(R.id.list_status))
         assertEquals(View.VISIBLE, view(R.id.last_error).visibility)
         savePicture("list-rejected")
