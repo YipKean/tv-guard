@@ -6,6 +6,16 @@
         <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
+    <!-- The platform's own dialog buttons hardly show which one the remote is on. -->
+    <style name="DialogTheme" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorBackgroundFloating">@color/background</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:colorControlNormal">@color/text_secondary</item>
+        <item name="android:colorAccent">@color/text_primary</item>
+        <item name="android:buttonBarButtonStyle">@style/DialogButton</item>
+    </style>
+
     <style name="Text.Heading" parent="@android:style/TextAppearance.Material">
         <item name="android:textSize">30sp</item>
         <item name="android:textColor">@color/text_primary</item>
@@ -38,5 +48,17 @@
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">20dp</item>
         <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- The dialog theme's own text colours do not reach its fields. -->
+    <style name="DialogField" parent="@android:style/Widget.Material.EditText">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:minHeight">56dp</item>
+    </style>
+
+    <style name="DialogButton" parent="ActionButton">
+        <item name="android:gravity">center</item>
+        <item name="android:layout_marginStart">12dp</item>
     </style>
 </resources>

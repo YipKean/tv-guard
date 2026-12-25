@@ -7,8 +7,10 @@ import app.tvguard.scan.ScanProblem
 import app.tvguard.scan.ScanResult
 import app.tvguard.scan.Verdict
 
-/** The heading, explanation and colour for each state. All values are resource IDs. */
-class StatusText(val heading: Int, val message: Int, val color: Int)
+/** The heading, explanation and colour for each state, and a picture for the heading. All values are resource IDs. */
+class StatusText(val heading: Int, val message: Int, val color: Int, val icon: Int = NO_ICON)
+
+private const val NO_ICON = 0
 
 fun statusTextFor(state: ScanState): StatusText = when (state) {
     ScanState.NotScanned ->
@@ -30,7 +32,12 @@ fun messageFor(status: UpdateStatus): Int = when (status) {
 
 private fun statusTextFor(result: ScanResult): StatusText = when (result.verdict) {
     Verdict.NO_KNOWN_THREATS ->
-        StatusText(R.string.main_no_known_threats_heading, R.string.main_no_known_threats_message, R.color.status_ok)
+        StatusText(
+            R.string.main_no_known_threats_heading,
+            R.string.main_no_known_threats_message,
+            R.color.status_ok,
+            R.drawable.ic_tick,
+        )
 
     Verdict.SUSPICIOUS ->
         StatusText(R.string.main_suspicious_heading, R.string.main_suspicious_message, R.color.status_danger)

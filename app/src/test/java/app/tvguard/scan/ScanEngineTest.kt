@@ -102,7 +102,8 @@ class ScanEngineTest {
     private fun reading(vararg names: String) =
         InventoryReading((names.toList() + OWN_PACKAGE).map(::installed), OWN_PACKAGE, isFiltered = false)
 
-    private fun installed(name: String) = InstalledPackage(name, versionName = "1.0", isSystemApp = false)
+    private fun installed(name: String) =
+        InstalledPackage(name, versionName = "1.0", isSystemApp = false, versionCode = 1)
 
     private fun indicator(name: String, confidence: Confidence) =
         Indicator("id $name", name, listOf("Example"), confidence, note = null, sources = emptyList())

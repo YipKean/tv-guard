@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp">
+
+    <EditText
+        android:id="@+id/box_name_field"
+        style="@style/DialogField"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/alerts_name_hint"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences"
+        android:maxLength="40" />
+</FrameLayout>

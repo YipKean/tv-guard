@@ -7,8 +7,11 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
 
-    <!-- Only to download the malware list. Nothing about the box is sent. -->
+    <!-- To download the malware list, to send alerts the owner set up, and to show a phone the setup page. -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- WorkManager asks for this, but the daily scan has no foreground service. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
 
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -37,7 +40,29 @@
         </activity>
 
         <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.AlertSetupActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.AlertsActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.LastErrorActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.AboutActivity"
+            android:exported="false" />
+
+        <!-- Libraries would otherwise start with the app. WorkManager starts on first use, set up by the app class. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="remove" />
     </application>
 </manifest>

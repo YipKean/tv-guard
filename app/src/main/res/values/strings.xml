@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TV Guard</string>
+    <string name="app_name" translatable="false">TV Guard</string>
 
     <string name="main_scan_now">Scan now</string>
-    <string name="main_test_scan">Test with fake threat</string>
-    <string name="main_settings_pages">Find debugging switch</string>
     <string name="main_last_error">Show last error</string>
+    <string name="main_daily_scan_on">Daily scan: on</string>
+    <string name="main_daily_scan_off">Daily scan: off</string>
+    <string name="main_set_up_alerts">Set up alerts</string>
+    <string name="main_settings">Settings</string>
+    <string name="main_about">About this app</string>
+    <string name="main_mark_seen">Mark changes as seen</string>
 
     <string name="main_not_scanned_heading">Not scanned yet</string>
-    <string name="main_not_scanned_message">Press Scan now to compare the apps on this box with known TV box malware. Nothing about this box is sent anywhere.</string>
+    <string name="main_not_scanned_message">Press Scan now to compare the apps on this box with known TV box malware. The list of your apps stays on this box.</string>
     <string name="main_running_heading">Scanning…</string>
     <string name="main_running_message">Reading the list of installed apps.</string>
 
@@ -25,7 +29,7 @@
     <string name="main_inventory_unreadable_heading">Scan unavailable</string>
     <string name="main_inventory_unreadable_message">Android did not return a usable list of installed apps, so nothing was checked. If Show last error appears, open it and take a photo of it.</string>
     <string name="main_test_passed_heading">Test passed: fake threat found</string>
-    <string name="main_test_passed_message">TV Guard can report a match on this box. Press Scan now for the real result.</string>
+    <string name="main_test_passed_message">TV Guard can report a match on this box. If alerts are set up, it also sends one marked as a test. Press Scan now for the real result.</string>
     <string name="main_test_failed_heading">Test failed: fake threat not found</string>
     <string name="main_test_failed_message">TV Guard did not report a match it should have found. Do not rely on its results on this box.</string>
 
@@ -34,12 +38,32 @@
         <item quantity="other">%1$d apps checked in %2$.1f seconds. Malware list version %3$d.</item>
     </plurals>
 
+    <string name="main_scan_finished">Scanned: %1$s</string>
+    <string name="main_scan_not_saved">This result could not be saved. It will be gone when TV Guard closes.</string>
+
     <string name="main_finding_high">Known malware name: %1$s</string>
     <string name="main_finding_review">Needs review: %1$s</string>
     <string name="main_finding_system_app">Part of the box\'s firmware, version %1$s</string>
     <string name="main_finding_user_app">Installed later, version %1$s</string>
     <string name="main_finding_unknown_version">unknown</string>
     <string name="main_finding_source">Report: %1$s\n%2$s</string>
+
+    <string name="main_changes_title">App changes</string>
+    <string name="main_changes_no_start">The first complete scan sets the starting point. Later scans list the apps that were installed, updated, or removed.</string>
+    <string name="main_changes_started">This scan set the starting point. Later scans list the apps that were installed, updated, or removed.</string>
+    <string name="main_changes_none">No new changes. TV Guard has compared app lists since %1$s.</string>
+    <string name="main_changes_since">TV Guard has compared app lists since %1$s.</string>
+    <string name="main_changes_not_saved">The last scan could not be saved, so changes may be missing here.</string>
+    <string name="main_changes_not_compared">The last scan was not complete, so its app list was not compared.</string>
+    <string name="main_changes_summary">New: %1$d. Updated: %2$d. Removed: %3$d.\nOrdinary updates appear here too. A change alone is not a sign of malware.</string>
+    <string name="main_change_installed">New app: %1$s\nVersion %2$s. Found %3$s.</string>
+    <string name="main_change_updated">Updated: %1$s\nVersion %2$s, before %3$s. Found %4$s.</string>
+    <string name="main_change_rebuilt">Updated: %1$s\nThe version is still called %2$s. Found %3$s.</string>
+    <string name="main_change_removed">Removed: %1$s\nIt was version %2$s. Found %3$s.</string>
+
+    <string name="main_daily_title">Daily scan</string>
+    <string name="main_daily_on">On. About once a day, TV Guard looks for a newer malware list and scans, also while it is closed. The box has to be switched on, and Android chooses the exact time.</string>
+    <string name="main_daily_off">Off. TV Guard scans only when you press Scan now.</string>
 
     <string name="main_list_title">Malware list</string>
     <plurals name="main_list_version">
@@ -49,7 +73,7 @@
     <string name="main_list_unreadable">The malware list could not be read.</string>
     <string name="main_list_checking">Checking for a newer version…</string>
     <string name="main_list_current">This is the newest version.</string>
-    <string name="main_list_updated">A newer version was just downloaded. Press Scan now to use it.</string>
+    <string name="main_list_updated">A newer version was just downloaded. Scans use it from now on.</string>
     <string name="main_list_unreachable">Could not check for a newer version. Scans still work with this one.</string>
     <string name="main_list_rejected">The downloaded version could not be used, so TV Guard kept this one. Open Show last error and take a photo of it.</string>
     <string name="main_list_last_checked">Last successful check: %1$s</string>
@@ -64,10 +88,140 @@
     <string name="main_details_adb_on">Debugging (adb): on</string>
     <string name="main_details_adb_off">Debugging (adb): off</string>
 
-    <string name="main_settings_pages_title">Settings pages on this box</string>
-    <string name="main_settings_pages_developer">Developer options\n%1$s</string>
-    <string name="main_settings_pages_general">Settings\n%1$s</string>
-    <string name="main_settings_pages_none">Android reports no settings pages that TV Guard may open.</string>
+
+    <string name="main_reminder_title">Get alerts on your phone</string>
+    <string name="main_reminder_message">We recommend setting up alerts. You then get a Discord or Telegram message as soon as a scan finds known malware, even if you do not open TV Guard.</string>
+    <string name="main_reminder_later">Not now</string>
+
+    <string name="settings_language" translatable="false">Language / 语言</string>
+    <string name="settings_language_same_as_box">Same as this box</string>
+    <string name="settings_language_english" translatable="false">English</string>
+    <string name="settings_language_chinese" translatable="false">简体中文</string>
+    <string name="settings_language_status">Now: %1$s\n\nThis changes all screens, alerts, and the setup page on your phone. Notes from the malware list and the reports it links to stay in English.</string>
+    <string name="settings_test_scan">Test with fake threat</string>
+    <string name="settings_test_scan_help">Checks that TV Guard can report a match on this box, and shows the result on the main screen. If alerts are set up, it also sends one marked as a test.</string>
+    <string name="settings_pages">Find debugging switch</string>
+    <string name="settings_pages_help">Lists the settings pages that came with this box, because its own menu may hide some of them. TV Guard changes nothing there.</string>
+    <string name="settings_pages_title">Settings pages on this box</string>
+    <string name="settings_pages_developer">Developer options\n%1$s</string>
+    <string name="settings_pages_general">Settings\n%1$s</string>
+    <string name="settings_pages_none">Android reports no settings pages that TV Guard may open.</string>
+
+    <string name="alert_setup_discord">Discord alerts</string>
+    <string name="alert_setup_telegram">Telegram alerts</string>
+    <string name="alert_setup_heading">Get alerts on your phone</string>
+    <string name="alert_setup_message">TV Guard scans about once a day. With alerts set up, you get a message as soon as a scan finds known malware, even if you do not open TV Guard. You can use Discord, Telegram, or both.</string>
+    <string name="alert_setup_daily_off">The daily scan is off, so alerts only come after you press Scan now.</string>
+    <string name="alert_setup_done">%1$s: set up</string>
+    <string name="alert_setup_missing">%1$s: not set up</string>
+
+    <string name="about_title">About TV Guard</string>
+    <string name="about_version">Version %1$s. Press Back to return.</string>
+    <string name="about_does_title">What it does</string>
+    <string name="about_does">TV Guard compares the names of the apps on this box with a short list of known TV box malware. It scans when you press Scan now, and about once a day while the daily scan is on. It also lists the apps that were installed, updated, or removed since the last scan. If you set it up, it sends an alert to Discord or Telegram when a scan finds something new.</string>
+    <string name="about_limits_title">What it cannot do</string>
+    <string name="about_limits">It cannot prove that this box is free of malware. Malware can use a new name or hide in the firmware, and an ordinary app can have the same name as malware. TV Guard does not remove or block anything.</string>
+    <string name="about_privacy_title">Your privacy</string>
+    <string name="about_privacy">The list of your apps stays on this box. TV Guard downloads its malware list from GitHub. If you set up Discord or Telegram alerts, it sends them the names of matching apps and the name you gave this box, and they keep those messages. GitHub, Discord, and Telegram see your IP address, like any website you visit. The webhook and the bot token are stored encrypted on this box.</string>
+    <string name="about_disclaimer_title">Disclaimer</string>
+    <string name="about_disclaimer">This is a casual hobby project, not a professional security product. It is provided as it is, without any guarantee, and you use it at your own risk. As far as the law allows, the maker is not responsible for missed malware, wrong results, or any damage or loss that comes from using this app or acting on what it shows.</string>
+    <string name="about_source_title">Source code</string>
+    <string name="about_source">The code and the malware list are public:\nhttps://github.com/YipKean/tv-guard</string>
+
+    <string name="alerts_discord" translatable="false">Discord</string>
+    <string name="alerts_telegram" translatable="false">Telegram</string>
+    <string name="alerts_send_test">Send test alert</string>
+    <string name="alerts_send_again">Send alerts again</string>
+    <string name="alerts_name">Name this box</string>
+    <string name="alerts_new_code">Show a new code</string>
+    <string name="alerts_replace">Set up again</string>
+    <string name="alerts_discord_type">Type the webhook</string>
+    <string name="alerts_telegram_type">Type token and chat</string>
+    <string name="alerts_remove">Remove %1$s</string>
+
+    <string name="alerts_heading_new">Set up %1$s alerts</string>
+    <string name="alerts_heading_replace">Set up %1$s again</string>
+    <string name="alerts_heading_done">%1$s is set up</string>
+    <string name="alerts_message_done">When a scan finds a match it has not reported yet, TV Guard sends an alert here. The alert names the matching app, the malware, the report, and this box, if you gave it a name.\n\n%1$s keeps the alerts, and everyone in that channel or chat can read them.</string>
+    <plurals name="alerts_waiting">
+        <item quantity="one">%1$d match could not be reported here yet. TV Guard tries again by itself, at the latest after the next scan.</item>
+        <item quantity="other">%1$d matches could not be reported here yet. TV Guard tries again by itself, at the latest after the next scan.</item>
+    </plurals>
+    <string name="alerts_named">Alerts call this box: %1$s</string>
+    <string name="alerts_unnamed">This box has no name in alerts yet.</string>
+    <string name="alerts_steps">1. Connect your phone to the same network as this box.\n2. Scan this code. A page opens on your phone.\n3. Follow the steps there to connect %1$s.</string>
+    <string name="alerts_qr_code">QR code that opens the page address shown beside it</string>
+    <string name="alerts_address_label">Or open this on a phone or computer:</string>
+    <string name="alerts_code_label">Code for that page:</string>
+    <string name="alerts_warning">The code works for 10 minutes, while this screen is open. The page is not encrypted, so use your own network, not a guest or public one.</string>
+
+    <string name="alerts_saved">Saved, encrypted on this box. Send a test alert to check it.</string>
+    <string name="alerts_not_stored">This box could not store it encrypted, so nothing was saved. Open Show last error on the main screen and take a photo of it.</string>
+    <string name="alerts_discord_removed">The webhook is removed from this box. It still works for anyone who has its URL, until you delete it in Discord.</string>
+    <string name="alerts_telegram_removed">The bot token and chat ID are removed from this box. The token still works for anyone who has it, until you replace it with /token in @BotFather.</string>
+    <string name="alerts_not_removed">%1$s could not be removed. Open Show last error on the main screen and take a photo of it.</string>
+    <string name="alerts_page_unavailable">TV Guard could not open the page for your phone. Connect this box to your home network, then try again.</string>
+    <string name="alerts_time_up">The 10 minutes are over, so the code no longer works. Nothing was saved.</string>
+    <string name="alerts_too_many_wrong_codes">The page was closed after five wrong codes. Nothing was saved. If that was not you, someone else on your network tried it.</string>
+    <string name="alerts_sending">Sending…</string>
+    <string name="alerts_sent">%1$s accepted the alert. Look for it there.</string>
+    <string name="alerts_discord_refused">Discord refused the alert. The webhook may have been deleted. Set it up again with a new one.</string>
+    <string name="alerts_telegram_refused">Telegram refused the alert. Press Start in the chat with your bot and try again. If that does not help, the token or chat ID is wrong. Set it up again.</string>
+    <string name="alerts_busy">%1$s is busy. Wait a minute, then try again.</string>
+    <string name="alerts_unreachable">%1$s could not be reached. Check the network of this box, then try again.</string>
+
+    <string name="alerts_name_title">Name this box</string>
+    <string name="alerts_name_message">Alerts show this name, which helps if you have more than one box. Leave it empty for no name.</string>
+    <string name="alerts_name_hint">Living room TV</string>
+
+    <string name="alerts_discord_type_title">Type the webhook URL</string>
+    <string name="alerts_telegram_type_title">Type the bot token and chat ID</string>
+    <string name="alerts_discord_type_message">It starts with https://discord.com/api/webhooks/ and is about 120 characters long. A USB keyboard helps.</string>
+    <string name="alerts_telegram_type_message">The token from @BotFather has about 45 characters. The chat ID is only a number. A USB keyboard helps.</string>
+    <string name="alerts_discord_webhook">Webhook URL</string>
+    <string name="alerts_telegram_token">Bot token</string>
+    <string name="alerts_telegram_chat">Chat ID</string>
+    <string name="alerts_discord_type_wrong">That is not a Discord webhook URL. It starts with https://discord.com/api/webhooks/, followed by a number, a slash, and a long code.</string>
+    <string name="alerts_telegram_type_wrong">That is not a bot token and a chat ID. A token looks like 123456:ABC-DEF, and a chat ID is only a number.</string>
+    <string name="alerts_type_save">Save</string>
+
+    <string name="message_box">Box: %1$s</string>
+    <string name="message_report">Report: %1$s</string>
+    <string name="message_test_title">TV Guard test alert</string>
+    <string name="message_test">Your TV box can send alerts here.</string>
+    <string name="message_high_title">TV Guard: known malware name found</string>
+    <string name="message_high">Disconnect the box from your network, then read the report. A factory reset may not remove malware that is part of the firmware.</string>
+    <string name="message_review_title">TV Guard: an app needs review</string>
+    <string name="message_review">An ordinary app can have the same name as malware. This alone does not prove an infection.</string>
+    <string name="message_fake_title">TV Guard test: fake threat found</string>
+    <string name="message_fake">This is only a test. The fake threat is TV Guard itself.</string>
+
+    <string name="phone_title">%1$s alerts</string>
+    <string name="phone_code">Code on your TV</string>
+    <string name="phone_send">Send to TV box</string>
+    <string name="phone_warning">This page comes from your TV box and is not encrypted. Use it on your own network, not on a guest or public one.</string>
+    <string name="phone_saved">Saved. Go back to your TV and send a test alert.</string>
+    <string name="phone_wrong_code">That code is not right. Use the code on your TV.</string>
+    <string name="phone_not_stored">The TV box could not store this encrypted, so it was not saved.</string>
+    <string name="phone_closed">This page is closed, and nothing was saved. Get a new code on your TV.</string>
+    <string name="phone_not_found">There is nothing here.</string>
+    <!-- The steps are HTML. -->
+    <string-array name="phone_discord_steps">
+        <item><![CDATA[In Discord, open a server you manage, then <b>Server Settings</b> and <b>Integrations</b>.]]></item>
+        <item><![CDATA[Choose <b>Create Webhook</b>, and pick the channel for the alerts.]]></item>
+        <item><![CDATA[Choose <b>Copy Webhook URL</b>, and paste it below.]]></item>
+    </string-array>
+    <string name="phone_discord_help">Can\'t find Integrations in the phone app? Use Discord on a computer, and open this page there with the address and code on your TV.</string>
+    <string name="phone_discord_risk">Anyone who has the webhook URL can post in your channel.</string>
+    <string-array name="phone_telegram_steps">
+        <item><![CDATA[In Telegram, open <a href=\"https://t.me/BotFather\">@BotFather</a>, send <b>/newbot</b>, and follow its steps. It gives you a bot token.]]></item>
+        <item><![CDATA[Open your new bot, press <b>Start</b>, and send it any message.]]></item>
+        <item><![CDATA[Open this address in a browser, with your token in place of TOKEN: <code>https://api.telegram.org/botTOKEN/getUpdates</code>]]></item>
+        <item><![CDATA[Look for <code>\"chat\":{\"id\":</code> there. The number after it is the chat ID. Keep its minus sign, if it has one. The number after <code>update_id</code> is something else.]]></item>
+        <item><![CDATA[Paste the token and the chat ID below.]]></item>
+    </string-array>
+    <string name="phone_telegram_help">Do not share that address, because it contains your token. If it shows no chat, send your bot another message and load it again.</string>
+    <string name="phone_telegram_risk">Anyone who has the token controls your bot, so use this bot only for TV Guard.</string>
 
     <string name="last_error_title">Last error</string>
     <string name="last_error_message">Take a photo of this text if you need help. It stays on this box.</string>

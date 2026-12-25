@@ -10,9 +10,11 @@ class ArchitectureTest {
         "device" to emptySet(),
         "threatdb" to emptySet(),
         "diagnostics" to emptySet(),
+        "settings" to emptySet(),
         "scan" to setOf("device", "threatdb"),
-        "coordinator" to setOf("device", "threatdb", "scan"),
-        "ui" to setOf("coordinator", "scan", "device", "threatdb", "diagnostics"),
+        "alerts" to setOf("scan", "settings"),
+        "coordinator" to setOf("device", "threatdb", "scan", "settings", "alerts"),
+        "ui" to setOf("coordinator", "scan", "device", "threatdb", "diagnostics", "settings"),
     )
     private val packagesWithoutAndroid = setOf("threatdb", "scan", "coordinator", "diagnostics")
 
@@ -44,18 +46,32 @@ class ArchitectureTest {
     }
 
     @Test
+    fun `every screen is in the language the owner chose`() {
+        val others = filesByPackage.getValue("ui").filter { ": Activity()" in it.readText() }.map { it.name }
+
+        assertEquals(listOf("LocalizedActivity.kt"), others)
+    }
+
+    @Test
     fun `the logic has no Android code`() {
-        val violations = importsOf { it.startsWith("android") }.filter { (from, _) -> from in packagesWithoutAndroid }
+        // Android starts a job through a worker class, so in coordinator/ those files alone may use it.
+        val logic = filesByPackage.filterKeys { it in packagesWithoutAndroid }.mapValues { (from, files) ->
+            files.filterNot { from == "coordinator" && it.name.endsWith("Worker.kt") }
+        }
+
+        val violations = importsOf(logic) { it.startsWith("android") }
 
         assertEquals(emptyList<Pair<String, String>>(), violations)
     }
 
-    private fun importsOf(matches: (String) -> Boolean): List<Pair<String, String>> =
-        filesByPackage.flatMap { (from, files) ->
-            files.flatMap { it.readLines() }
-                .filter { it.startsWith("import ") }
-                .map { it.removePrefix("import ").trim() }
-                .filter(matches)
-                .map { from to it }
-        }
+    private fun importsOf(
+        files: Map<String, List<File>> = filesByPackage,
+        matches: (String) -> Boolean,
+    ): List<Pair<String, String>> = files.flatMap { (from, sources) ->
+        sources.flatMap { it.readLines() }
+            .filter { it.startsWith("import ") }
+            .map { it.removePrefix("import ").trim() }
+            .filter(matches)
+            .map { from to it }
+    }
 }

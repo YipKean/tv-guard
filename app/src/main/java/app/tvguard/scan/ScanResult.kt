@@ -4,6 +4,7 @@ import app.tvguard.device.InstalledPackage
 import app.tvguard.threatdb.Confidence
 import app.tvguard.threatdb.Indicator
 import app.tvguard.threatdb.ThreatDatabase
+import java.time.Instant
 
 enum class ScanStatus { COMPLETE, INCOMPLETE, UNAVAILABLE }
 
@@ -25,6 +26,7 @@ enum class Verdict {
 
 data class Finding(val installedPackage: InstalledPackage, val indicator: Indicator) {
     val isFakeThreat get() = indicator.id == ThreatDatabase.TEST_INDICATOR_ID
+    val isHighConfidence get() = indicator.confidence == Confidence.HIGH
 }
 
 data class ScanResult(
@@ -34,6 +36,7 @@ data class ScanResult(
     val databaseVersion: Int? = null,
     val durationInMillis: Long = 0,
     val isTest: Boolean = false,
+    val finishedAt: Instant? = null,
 ) {
     val status: ScanStatus get() = problem?.status ?: ScanStatus.COMPLETE
 
@@ -42,7 +45,7 @@ data class ScanResult(
         get() {
             val realFindings = findings.filterNot { it.isFakeThreat }
             return when {
-                realFindings.any { it.indicator.confidence == Confidence.HIGH } -> Verdict.SUSPICIOUS
+                realFindings.any { it.isHighConfidence } -> Verdict.SUSPICIOUS
                 realFindings.isNotEmpty() -> Verdict.NEEDS_REVIEW
                 status == ScanStatus.UNAVAILABLE -> Verdict.UNAVAILABLE
                 isTest && findings.isNotEmpty() -> Verdict.TEST_PASSED

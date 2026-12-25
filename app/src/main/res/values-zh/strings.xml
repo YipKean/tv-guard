@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simplified Chinese. A button named in a text stands in “ ” and is spelled like the button. -->
+<resources>
+    <string name="main_scan_now">立即扫描</string>
+    <string name="main_last_error">查看上次错误</string>
+    <string name="main_daily_scan_on">每日扫描：开</string>
+    <string name="main_daily_scan_off">每日扫描：关</string>
+    <string name="main_set_up_alerts">设置提醒</string>
+    <string name="main_settings">设置</string>
+    <string name="main_about">关于本应用</string>
+    <string name="main_mark_seen">变化标为已读</string>
+
+    <string name="main_not_scanned_heading">还没有扫描</string>
+    <string name="main_not_scanned_message">按“立即扫描”，看看盒子上有没有和已知恶意软件同名的应用。应用列表只留在盒子上。</string>
+    <string name="main_running_heading">正在扫描…</string>
+    <string name="main_running_message">正在读取应用列表。</string>
+
+    <string name="main_no_known_threats_heading">未发现已知威胁</string>
+    <string name="main_no_known_threats_message">已安装的应用里，没有和已知恶意软件同名的。不过这不代表盒子一定安全：恶意软件可能藏在固件里，或者换了新名字，这里查不出来。</string>
+    <string name="main_suspicious_heading">发现与恶意软件同名的应用</string>
+    <string name="main_suspicious_message">请先给盒子断网，再看下面列出的报告。如果恶意软件藏在固件里，恢复出厂设置也不一定能清掉。</string>
+    <string name="main_needs_review_heading">有应用需要核实</string>
+    <string name="main_needs_review_message">恶意软件用过这个名字，但普通应用也可能重名。光凭名字不能断定盒子中毒。</string>
+    <string name="main_incomplete_heading">扫描不完整，目前没有匹配</string>
+    <string name="main_incomplete_message">Android 隐藏了一部分已安装的应用，TV Guard 看不到，也就没有检查。</string>
+    <string name="main_database_unusable_heading">无法扫描</string>
+    <string name="main_database_unusable_message">读不到恶意软件名单，所以什么都没有检查。请打开“查看上次错误”，拍张照片。</string>
+    <string name="main_inventory_unreadable_heading">无法扫描</string>
+    <string name="main_inventory_unreadable_message">Android 没有给出可用的应用列表，所以什么都没有检查。如果看到“查看上次错误”，请打开并拍张照片。</string>
+    <string name="main_test_passed_heading">测试通过：发现了模拟威胁</string>
+    <string name="main_test_passed_message">TV Guard 在这台盒子上能发现并报告同名应用。设置过提醒的话，还会发一条注明是测试的提醒。想看真实结果，请按“立即扫描”。</string>
+    <string name="main_test_failed_heading">测试失败：没有发现模拟威胁</string>
+    <string name="main_test_failed_message">TV Guard 漏掉了本该发现的应用。在这台盒子上，请不要相信它的扫描结果。</string>
+
+    <plurals name="main_scan_facts">
+        <item quantity="other">检查了 %1$d 个应用，用时 %2$.1f 秒。恶意软件名单版本：%3$d。</item>
+    </plurals>
+
+    <string name="main_scan_finished">扫描时间：%1$s</string>
+    <string name="main_scan_not_saved">这次的结果没能保存，关掉 TV Guard 就没了。</string>
+
+    <string name="main_finding_high">与已知恶意软件同名：%1$s</string>
+    <string name="main_finding_review">需要核实：%1$s</string>
+    <string name="main_finding_system_app">盒子固件自带，版本 %1$s</string>
+    <string name="main_finding_user_app">后来安装的，版本 %1$s</string>
+    <string name="main_finding_unknown_version">未知</string>
+    <string name="main_finding_source">报告：%1$s\n%2$s</string>
+
+    <string name="main_changes_title">应用变化</string>
+    <string name="main_changes_no_start">第一次完整扫描会记下现有的应用。以后每次扫描，都会列出新装、更新和卸载的应用。</string>
+    <string name="main_changes_started">这次扫描记下了现有的应用。以后每次扫描，都会列出新装、更新和卸载的应用。</string>
+    <string name="main_changes_none">没有新变化。TV Guard 从 %1$s 起开始比对应用列表。</string>
+    <string name="main_changes_since">TV Guard 从 %1$s 起开始比对应用列表。</string>
+    <string name="main_changes_not_saved">上次扫描没能保存，这里可能漏了一些变化。</string>
+    <string name="main_changes_not_compared">上次扫描不完整，所以没有比对应用列表。</string>
+    <string name="main_changes_summary">新装 %1$d 个，更新 %2$d 个，卸载 %3$d 个。\n正常的更新也会列在这里。有变化不等于有恶意软件。</string>
+    <string name="main_change_installed">新装：%1$s\n版本 %2$s，发现于 %3$s。</string>
+    <string name="main_change_updated">更新：%1$s\n版本 %2$s，之前是 %3$s，发现于 %4$s。</string>
+    <string name="main_change_rebuilt">更新：%1$s\n版本号没变，还是 %2$s，发现于 %3$s。</string>
+    <string name="main_change_removed">卸载：%1$s\n原来的版本是 %2$s，发现于 %3$s。</string>
+
+    <string name="main_daily_title">每日扫描</string>
+    <string name="main_daily_on">已开启。TV Guard 大约每天检查一次名单更新，然后扫描，不打开应用也会运行。盒子要开着，具体几点由 Android 决定。</string>
+    <string name="main_daily_off">已关闭。只有按“立即扫描”才会扫描。</string>
+
+    <string name="main_list_title">恶意软件名单</string>
+    <plurals name="main_list_version">
+        <item quantity="other">版本 %1$d，收录 %2$d 个应用名称</item>
+    </plurals>
+    <string name="main_list_unreadable">读不到恶意软件名单。</string>
+    <string name="main_list_checking">正在检查更新…</string>
+    <string name="main_list_current">已是最新版本。</string>
+    <string name="main_list_updated">刚下载了新版本，以后的扫描都会用它。</string>
+    <string name="main_list_unreachable">无法检查更新，现在这份名单还能照常使用。</string>
+    <string name="main_list_rejected">新下载的名单用不了，TV Guard 继续使用原来的。请打开“查看上次错误”，拍张照片。</string>
+    <string name="main_list_last_checked">上次成功检查：%1$s</string>
+    <string name="main_list_never_checked">还没有成功检查过</string>
+
+    <string name="main_details_title">盒子信息</string>
+    <string name="main_details_model">型号：%1$s %2$s</string>
+    <string name="main_details_android">Android：%1$s（API 级别 %2$d）</string>
+    <string name="main_details_security_patch">安全补丁：%1$s</string>
+    <string name="main_details_build">系统版本：%1$s，类型 %2$s</string>
+    <string name="main_details_cpu">主板：%1$s，CPU 类型 %2$s</string>
+    <string name="main_details_adb_on">调试 (adb)：开</string>
+    <string name="main_details_adb_off">调试 (adb)：关</string>
+
+    <string name="main_reminder_title">在手机上收提醒</string>
+    <string name="main_reminder_message">建议设置提醒。扫描一发现已知恶意软件，你就会收到 Discord 或 Telegram 消息，不用打开 TV Guard 查看。</string>
+    <string name="main_reminder_later">以后再说</string>
+
+    <string name="settings_language_same_as_box">跟随系统</string>
+    <string name="settings_language_status">当前：%1$s\n\n界面、提醒和手机上的设置页面都会用这个语言。恶意软件名单里的说明，还有它链接的报告，仍是英文。</string>
+    <string name="settings_test_scan">模拟威胁测试</string>
+    <string name="settings_test_scan_help">看看 TV Guard 在这台盒子上能不能发现并报告同名应用，结果显示在主界面。设置过提醒的话，还会发一条注明是测试的提醒。</string>
+    <string name="settings_pages">查找调试开关</string>
+    <string name="settings_pages_help">列出盒子自带的设置页面，有些可能在盒子的菜单里找不到。TV Guard 不会改动里面的设置。</string>
+    <string name="settings_pages_title">盒子上的设置页面</string>
+    <string name="settings_pages_developer">开发者选项\n%1$s</string>
+    <string name="settings_pages_general">设置\n%1$s</string>
+    <string name="settings_pages_none">没有找到 TV Guard 能打开的设置页面。</string>
+
+    <string name="alert_setup_discord">Discord 提醒</string>
+    <string name="alert_setup_telegram">Telegram 提醒</string>
+    <string name="alert_setup_heading">在手机上收提醒</string>
+    <string name="alert_setup_message">TV Guard 大约每天扫描一次。设置提醒后，扫描一发现已知恶意软件，你就会收到消息，不用打开 TV Guard 查看。Discord 和 Telegram 可以选一个，也可以都用。</string>
+    <string name="alert_setup_daily_off">每日扫描已关闭，所以只有按“立即扫描”后才会有提醒。</string>
+    <string name="alert_setup_done">%1$s：已设置</string>
+    <string name="alert_setup_missing">%1$s：未设置</string>
+
+    <string name="about_title">关于 TV Guard</string>
+    <string name="about_version">版本 %1$s。按返回键退出。</string>
+    <string name="about_does_title">它能做什么</string>
+    <string name="about_does">TV Guard 有一份不长的名单，记着已知的电视盒子恶意软件。它拿盒子上的应用名称跟名单比对。按“立即扫描”就会扫描；开着每日扫描时，大约每天也会自动扫一次。它还会列出上次扫描之后新装、更新和卸载的应用。设置提醒后，扫描有新发现时，它会发消息到 Discord 或 Telegram。</string>
+    <string name="about_limits_title">它做不到什么</string>
+    <string name="about_limits">它不能证明盒子里没有恶意软件。恶意软件可以改名，也可以藏在固件里；普通应用也可能和恶意软件重名。TV Guard 不会删除或拦截任何东西。</string>
+    <string name="about_privacy_title">你的隐私</string>
+    <string name="about_privacy">应用列表只留在盒子上。TV Guard 从 GitHub 下载恶意软件名单。如果设置了 Discord 或 Telegram 提醒，同名应用的名称和你给盒子起的名字会发到那里，消息也会留在那里。和访问其他网站一样，GitHub、Discord 和 Telegram 能看到你的 IP 地址。Webhook 和 Bot Token 加密保存在盒子上。</string>
+    <string name="about_disclaimer_title">免责声明</string>
+    <string name="about_disclaimer">这是业余时间做的小项目，不是专业的安全产品。软件按现状提供，不作任何保证，使用风险由你自己承担。在法律允许的范围内，作者不对漏报恶意软件或结果错误负责，也不对使用本应用、或按它显示的内容行事造成的任何损害或损失负责。</string>
+    <string name="about_source_title">源代码</string>
+    <string name="about_source">代码和恶意软件名单都是公开的：\nhttps://github.com/YipKean/tv-guard</string>
+
+    <string name="alerts_send_test">发送测试提醒</string>
+    <string name="alerts_send_again">重新发送提醒</string>
+    <string name="alerts_name">给盒子起名</string>
+    <string name="alerts_new_code">获取新验证码</string>
+    <string name="alerts_replace">重新设置</string>
+    <string name="alerts_discord_type">手动输入 Webhook</string>
+    <string name="alerts_telegram_type">手动输入 Token</string>
+    <string name="alerts_remove">移除 %1$s</string>
+
+    <string name="alerts_heading_new">设置 %1$s 提醒</string>
+    <string name="alerts_heading_replace">重新设置 %1$s</string>
+    <string name="alerts_heading_done">%1$s 已设置好</string>
+    <string name="alerts_message_done">扫描发现还没报告过的同名应用时，TV Guard 会发一条 %1$s 提醒，写明应用名称、恶意软件名称和相关报告。给盒子起了名字的话，也会写上。\n\n%1$s 会保留这些提醒，频道或聊天里的所有人都能看到。</string>
+    <plurals name="alerts_waiting">
+        <item quantity="other">有 %1$d 个同名应用还没能报告到这里。TV Guard 会自动重试，最晚在下次扫描之后。</item>
+    </plurals>
+    <string name="alerts_named">提醒里的盒子名字：%1$s</string>
+    <string name="alerts_unnamed">还没有给盒子起名，提醒里不会写名字。</string>
+    <string name="alerts_steps">1. 让手机和盒子连上同一个网络。\n2. 用手机扫描这个二维码，会打开一个页面。\n3. 按页面上的步骤连接 %1$s。</string>
+    <string name="alerts_qr_code">二维码，打开的是旁边显示的地址</string>
+    <string name="alerts_address_label">也可以在手机或电脑上打开：</string>
+    <string name="alerts_code_label">页面上要填的验证码：</string>
+    <string name="alerts_warning">验证码 10 分钟内有效，离开这个界面就会失效。页面没有加密，请在自己的网络里使用，不要用访客网络或公共网络。</string>
+
+    <string name="alerts_saved">已加密保存在盒子上。按“发送测试提醒”试试。</string>
+    <string name="alerts_not_stored">盒子无法加密保存，所以什么都没有存。请回到主界面，打开“查看上次错误”，拍张照片。</string>
+    <string name="alerts_discord_removed">盒子上的 Webhook 已移除。在 Discord 里删除它之前，拿到网址的人还能继续用。</string>
+    <string name="alerts_telegram_removed">盒子上的 Bot Token 和 Chat ID 已移除。在 @BotFather 里用 /token 换新之前，拿到旧 Token 的人还能继续用。</string>
+    <string name="alerts_not_removed">%1$s 没能移除。请回到主界面，打开“查看上次错误”，拍张照片。</string>
+    <string name="alerts_page_unavailable">TV Guard 打不开给手机用的页面。请把盒子连上家里的网络，再试一次。</string>
+    <string name="alerts_time_up">10 分钟到了，验证码已失效，什么都没有保存。</string>
+    <string name="alerts_too_many_wrong_codes">验证码错了五次，页面已关闭，什么都没有保存。如果不是你输的，说明你的网络里有别人试过。</string>
+    <string name="alerts_sending">正在发送…</string>
+    <string name="alerts_sent">提醒已发到 %1$s，去那里看看。</string>
+    <string name="alerts_discord_refused">Discord 拒收了这条提醒。Webhook 可能已被删除，请换一个新的重新设置。</string>
+    <string name="alerts_telegram_refused">Telegram 拒收了这条提醒。请在和 Bot 的聊天里按 Start（开始），再试一次。还是不行的话，就是 Token 或 Chat ID 不对，请重新设置。</string>
+    <string name="alerts_busy">%1$s 正忙，过一分钟再试。</string>
+    <string name="alerts_unreachable">连不上 %1$s。请检查盒子的网络，再试一次。</string>
+
+    <string name="alerts_name_title">给盒子起名</string>
+    <string name="alerts_name_message">名字会写在提醒里，有好几个盒子时方便区分。留空就不写。</string>
+    <string name="alerts_name_hint">客厅电视</string>
+
+    <string name="alerts_discord_type_title">输入 Webhook 网址</string>
+    <string name="alerts_telegram_type_title">输入 Bot Token 和 Chat ID</string>
+    <string name="alerts_discord_type_message">以 https://discord.com/api/webhooks/ 开头，大约 120 个字符。接上 USB 键盘会方便些。</string>
+    <string name="alerts_telegram_type_message">@BotFather 给的 Token 大约有 45 个字符，Chat ID 只是一串数字。接上 USB 键盘会方便些。</string>
+    <string name="alerts_discord_webhook">Webhook 网址</string>
+    <string name="alerts_telegram_token">Bot Token</string>
+    <string name="alerts_telegram_chat">Chat ID</string>
+    <string name="alerts_discord_type_wrong">这不是 Discord 的 Webhook 网址。正确的网址以 https://discord.com/api/webhooks/ 开头，后面是一串数字、一个斜杠和一长串字符。</string>
+    <string name="alerts_telegram_type_wrong">Token 或 Chat ID 的格式不对。Token 类似 123456:ABC-DEF，Chat ID 只是一串数字。</string>
+    <string name="alerts_type_save">保存</string>
+
+    <string name="message_box">盒子：%1$s</string>
+    <string name="message_report">报告：%1$s</string>
+    <string name="message_test_title">TV Guard 测试提醒</string>
+    <string name="message_test">电视盒子的提醒可以发到这里了。</string>
+    <string name="message_high_title">TV Guard：发现与恶意软件同名的应用</string>
+    <string name="message_high">请先给盒子断网，再看报告。如果恶意软件藏在固件里，恢复出厂设置也不一定能清掉。</string>
+    <string name="message_review_title">TV Guard：有应用需要核实</string>
+    <string name="message_review">普通应用也可能和恶意软件重名，光凭名字不能断定盒子中毒。</string>
+    <string name="message_fake_title">TV Guard 测试：发现了模拟威胁</string>
+    <string name="message_fake">这只是测试，模拟威胁就是 TV Guard 自己。</string>
+
+    <string name="phone_title">%1$s 提醒</string>
+    <string name="phone_code">电视上的验证码</string>
+    <string name="phone_send">发送到电视盒子</string>
+    <string name="phone_warning">这个页面来自你的电视盒子，没有加密。请在自己的网络里使用，不要用访客网络或公共网络。</string>
+    <string name="phone_saved">已保存。请回到电视，按“发送测试提醒”试试。</string>
+    <string name="phone_wrong_code">验证码不对，请填电视上显示的那个。</string>
+    <string name="phone_not_stored">电视盒子无法加密保存，所以没有存下来。</string>
+    <string name="phone_closed">这个页面已关闭，什么都没有保存。请在电视上获取新验证码。</string>
+    <string name="phone_not_found">这里什么都没有。</string>
+    <string-array name="phone_discord_steps">
+        <item><![CDATA[在 Discord 里打开你管理的服务器，进入<b>服务器设置 (Server Settings)</b>，再点<b>整合 (Integrations)</b>。]]></item>
+        <item><![CDATA[点<b>创建 Webhook (Create Webhook)</b>，选好接收提醒的频道。]]></item>
+        <item><![CDATA[点<b>复制 Webhook URL (Copy Webhook URL)</b>，粘贴到下面。]]></item>
+    </string-array>
+    <string name="phone_discord_help">手机应用里找不到整合 (Integrations)？可以改用电脑上的 Discord，并在电脑上打开这个页面，地址和验证码都在电视上。</string>
+    <string name="phone_discord_risk">拿到 Webhook 网址的人，都能在你的频道里发消息。</string>
+    <string-array name="phone_telegram_steps">
+        <item><![CDATA[在 Telegram 里打开 <a href=\"https://t.me/BotFather\">@BotFather</a>，发送 <b>/newbot</b>，按提示一步步做，最后会拿到一个 Bot Token。]]></item>
+        <item><![CDATA[打开你的新 Bot，按 <b>Start（开始）</b>，随便给它发一条消息。]]></item>
+        <item><![CDATA[把下面地址里的 TOKEN 换成你的 Token，用浏览器打开：<code>https://api.telegram.org/botTOKEN/getUpdates</code>]]></item>
+        <item><![CDATA[在页面里找到 <code>\"chat\":{\"id\":</code>，后面的数字就是 Chat ID。有负号的话，要一起复制。<code>update_id</code> 后面的数字不是。]]></item>
+        <item><![CDATA[把 Token 和 Chat ID 粘贴到下面。]]></item>
+    </string-array>
+    <string name="phone_telegram_help">这个地址里有你的 Token，不要发给别人。如果页面里没有 chat，就再给 Bot 发一条消息，然后刷新。</string>
+    <string name="phone_telegram_risk">拿到 Token 的人就能控制你的 Bot，所以这个 Bot 只给 TV Guard 用就好。</string>
+
+    <string name="last_error_title">上次错误</string>
+    <string name="last_error_message">需要帮忙时，请给这段文字拍张照片。它只留在盒子上。</string>
+    <string name="last_error_clear">清除并返回</string>
+</resources>

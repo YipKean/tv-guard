@@ -12,8 +12,8 @@ android {
         applicationId = "app.tvguard"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 6
+        versionName = "0.5.1"
     }
 
     buildTypes {
@@ -24,6 +24,13 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
+
+    // The owner can choose a language the box is not set to, so every language must be installed.
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 
@@ -49,9 +56,12 @@ android {
 
 dependencies {
     implementation(libs.coroutines.android)
+    implementation(libs.work.runtime)
+    implementation(libs.zxing.core)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    testImplementation(libs.work.testing)
     // The android.jar used by unit tests only has stubs for org.json.
     testImplementation(libs.json)
 }

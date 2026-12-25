@@ -6,7 +6,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
 
-data class InstalledPackage(val name: String, val versionName: String?, val isSystemApp: Boolean)
+data class InstalledPackage(val name: String, val versionName: String?, val isSystemApp: Boolean, val versionCode: Long)
 
 data class InventoryReading(val packages: List<InstalledPackage>, val ownPackageName: String, val isFiltered: Boolean)
 
@@ -18,6 +18,7 @@ class PackageInventory(private val context: Context) {
                 name = packageInfo.packageName,
                 versionName = packageInfo.versionName,
                 isSystemApp = flags and ApplicationInfo.FLAG_SYSTEM != 0,
+                versionCode = packageInfo.longVersionCode,
             )
         }
         return InventoryReading(packages, context.packageName, isFiltered = !canSeeAllPackages())

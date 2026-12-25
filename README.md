@@ -8,14 +8,18 @@ An Android app that checks a TV box for apps with the same names as known malwar
 
 - Compares the names of all installed apps with a short list of known TV box malware, such as XCPE, Vo1d, and BADBOX 3.0.
 - Shows which app matched, why, and which research report the name comes from.
-- Downloads a newer list each time it opens, and accepts it only if it is signed with this project's key.
+- Scans about once a day by itself. This can be switched off.
+- Lists the apps that were installed, updated, or removed since the last scan. That list stays on the box.
+- Works in English and Simplified Chinese. It follows the language of the box, and you can change it in the app.
+- Can send an alert to Discord or Telegram when a scan finds something new. This is off until you set it up, by scanning a QR code with your phone.
+- Downloads a newer list each time it opens and before each daily scan, and accepts it only if it is signed with this project's key.
 
 ## What it does not do
 
 - It cannot prove that a box is clean. Malware hidden in the firmware, or using a new name, is not found.
 - The list covers only a few names per malware family. For BADBOX it has two, both from version 3.0.
 - It does not remove or disable anything, and it does not need root.
-- It sends nothing about your box. Downloading the list shows GitHub your IP address, like any download.
+- It never sends the list of your apps. If you set up alerts, they contain the name of the matching app and the name you gave the box. Downloading the list shows GitHub your IP address, and an alert shows it to Discord or Telegram.
 
 ## Build
 

@@ -3,6 +3,7 @@ package app.tvguard.coordinator
 import app.tvguard.threatdb.ThreatDatabase
 import app.tvguard.threatdb.ThreatDatabaseStore
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,7 +13,6 @@ import java.net.SocketException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.time.Instant
-import java.util.concurrent.atomic.AtomicBoolean
 
 enum class UpdateStatus { CHECKING, CURRENT, UPDATED, UNREACHABLE, REJECTED }
 
@@ -27,20 +27,17 @@ class UpdateCoordinator(
     private val now: () -> Instant,
     private val scope: CoroutineScope,
 ) {
-    private val isRunning = AtomicBoolean()
+    private val lock = Any()
+    private var latestUpdate: Job? = null
     private val mutableState = MutableStateFlow(UpdateState(UpdateStatus.CHECKING, null, null))
     val state: StateFlow<UpdateState> = mutableState.asStateFlow()
 
-    fun startUpdate() {
-        if (!isRunning.compareAndSet(false, true)) return
-        scope.launch {
-            try {
-                show(UpdateStatus.CHECKING)
-                show(update())
-            } finally {
-                isRunning.set(false)
-            }
-        }
+    /** Returns the check that is already running, if there is one. */
+    fun startUpdate(): Job = synchronized(lock) {
+        latestUpdate?.takeIf { it.isActive } ?: scope.launch {
+            show(UpdateStatus.CHECKING)
+            show(update())
+        }.also { latestUpdate = it }
     }
 
     private fun update(): UpdateStatus = try {
